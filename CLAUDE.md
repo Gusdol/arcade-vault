@@ -10,14 +10,11 @@ Arcade Vault: an online platform for playing games and competing for the highest
 
 Development follows Spec Driven Design using the `/spec` and `/spec-impl` skills from https://github.com/Klerith/fernando-skills (install: `npx skills@latest add Klerith/fernando-skills`). Write a spec before implementing a feature.
 
-## Commands
-
-- `npm run dev` — dev server (Turbopack) at http://localhost:3000
-- `npm run build` — production build
-- `npm run start` — serve the production build
-- `npm run lint` — ESLint (flat config, `eslint-config-next` core-web-vitals + typescript)
-
 No test runner is configured yet.
+
+## skills
+
+Use always frontend/design skills to make UI
 
 ## Stack and non-default config
 
