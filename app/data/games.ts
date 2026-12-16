@@ -147,6 +147,16 @@ export function seededScores(seed: number, count = 12): ScoreRow[] {
   return rows.sort((a, b) => b.score - a.score).map((r, i) => ({ ...r, rank: i + 1 }));
 }
 
+// Hashes the whole id (not its length) so ids of equal length get different scores.
+// The result stays below the LCG modulus used by seededScores.
+export function seedFromId(id: string, scope: "detalle" | "salon"): number {
+  let hash = 0;
+  for (const char of `${scope}:${id}`) {
+    hash = (hash * 31 + char.charCodeAt(0)) % 233280;
+  }
+  return hash;
+}
+
 export function getGame(id: string): Game | undefined {
   return GAMES.find((game) => game.id === id);
 }

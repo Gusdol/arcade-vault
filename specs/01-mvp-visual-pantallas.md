@@ -82,12 +82,13 @@ export const GAMES: Game[];          // 8 juegos del template
 export const CATS: CategoryFilter[]; // ["TODOS", "ARCADE", "PUZZLE", "SHOOTER", "VERSUS"]
 export const PLAYERS: string[];      // 18 nombres del template
 export function seededScores(seed: number, count?: number): ScoreRow[]; // determinista
+export function seedFromId(id: string, scope: "detalle" | "salon"): number; // hash del id completo
 export function getGame(id: string): Game | undefined;
 ```
 
 Convenciones:
 
-- Semillas iguales al template: Detalle `id.length * 17 + 3` con 10 filas; Salón `id.length * 23 + 7` con 12 filas.
+- Semillas derivadas del `id` completo con `seedFromId(id, scope)`: Detalle `seedFromId(id, "detalle")` con 10 filas; Salón `seedFromId(id, "salon")` con 12 filas.
 - Números con `toLocaleString("es-ES")`.
 - `seededScores` es determinista, así servidor y cliente renderizan lo mismo (sin hydration mismatch).
 
@@ -180,6 +181,7 @@ Antes de escribir código Next, leer en `node_modules/next/dist/docs/`: `app/api
 - **Sí:** un solo spec con un paso por pantalla. Es solo UI con diseño ya resuelto.
 - **No:** dividir en 2-3 specs. Fragmenta un trabajo coherente.
 - **Sí:** `references/**` en `globalIgnores` de `eslint.config.mjs`. Es el prototipo React-UMD, no código de la app, y rompía `npm run lint`.
+- **No:** semillas basadas en `id.length` como el template. `caida` y `rocas` miden lo mismo y mostraban el mismo ranking.
 - **Sí:** `/login` como ruta de Auth y `/juegos/[id]/jugar` para el Reproductor.
 
 ---

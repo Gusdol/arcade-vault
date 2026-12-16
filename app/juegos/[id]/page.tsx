@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Leaderboard } from "@/app/components/leaderboard";
-import { GAMES, getGame, seededScores } from "@/app/data/games";
+import { GAMES, getGame, seededScores, seedFromId } from "@/app/data/games";
 
 export function generateStaticParams() {
   return GAMES.map(({ id }) => ({ id }));
@@ -57,7 +57,7 @@ export default async function GameDetailPage({ params }: PageProps<"/juegos/[id]
       </div>
 
       <aside>
-        <Leaderboard scores={seededScores(id.length * 17 + 3, 10)} />
+        <Leaderboard scores={seededScores(seedFromId(id, "detalle"), 10)} />
       </aside>
     </div>
   );
