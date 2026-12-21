@@ -1,6 +1,6 @@
 # SPEC 02 — Página de inicio
 
-> **Status:** Approved
+> **Status:** implemented
 > **Depends on:** SPEC 01
 > **Date:** 2026-12-21
 > **Objective:** Agregar en `/` la página de inicio de `references/templates/home-about/home.jsx` y mover la Biblioteca a `/juegos`.
