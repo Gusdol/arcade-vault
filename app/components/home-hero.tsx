@@ -79,7 +79,7 @@ export function HomeHero() {
         <div className="hero-eyebrow pixel neon-yellow">
           ▸ INSERTA UNA MONEDA<span className="blink">_</span>
         </div>
-        <h1 className="home-title">
+        <h1 className="home-title font-bold">
           <span className="line-1">EL ARCADE</span>{" "}
           <span className="line-2">CLÁSICO ESTÁ</span>{" "}
           <span className="line-3">DE VUELTA</span>

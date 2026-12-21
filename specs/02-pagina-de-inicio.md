@@ -183,6 +183,8 @@ Reglas para portar estilos en los pasos 2 a 5:
 - **Sí:** textos de Precios y del resto de la página literales de la plantilla.
 - **Sí:** contenido siempre visible, sin animación al hacer scroll. Evita JavaScript de cliente.
 - **Sí:** conservar las animaciones CSS decorativas del hero (siluetas, flecha, cursor y pulso). La regla `prefers-reduced-motion` de `globals.css` ya las detiene.
+- **Sí:** ocultar "Iniciar Sesión" de la barra en anchos ≤ 480px. Desbordaba la Nav 27px a 375px; el enlace sigue en el panel móvil.
+- **Sí:** bajar el indicador "DESLIZA" respecto a la plantilla (`bottom: -52px` en lugar de `-20px`). En la plantilla se solapa con los botones del hero.
 - **No:** barra de progreso `.tp-bar` del top de jugadores. En la plantilla no tiene estilos que la hagan visible.
 
 ---
