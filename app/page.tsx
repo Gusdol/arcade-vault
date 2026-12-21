@@ -1,6 +1,8 @@
+import { HomeActivity } from "./components/home-activity";
 import { HomeFeatures } from "./components/home-features";
 import { HomeGames } from "./components/home-games";
 import { HomeHero } from "./components/home-hero";
+import { HomeStats } from "./components/home-stats";
 
 export default function Home() {
   return (
@@ -8,6 +10,8 @@ export default function Home() {
       <HomeHero />
       <HomeFeatures />
       <HomeGames />
+      <HomeStats />
+      <HomeActivity />
     </div>
   );
 }
