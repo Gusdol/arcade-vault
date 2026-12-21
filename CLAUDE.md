@@ -24,3 +24,7 @@ Use always frontend/design skills to make UI
 - Tailwind is wired through a Turbopack loader (`@tailwindcss/turbopack` rule for `*.css` in `next.config.ts`), not PostCSS. There is no `postcss.config` or `tailwind.config`; theme tokens live in `app/globals.css` under `@theme inline`.
 - Route prop types use Next's generated global helpers (e.g. `LayoutProps<"/">`, `PageProps<...>`), typed from `.next/types`.
 - Path alias `@/*` maps to the repo root.
+
+## Playwright
+
+Save all Playwright screenshots in `.playwright-screenshots/`. When passing `filename` to `browser_take_screenshot`, prefix it with that directory (e.g. `.playwright-screenshots/home.png`).
