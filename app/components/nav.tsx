@@ -11,6 +11,7 @@ export function Nav() {
 
   const activeClass = (active: boolean) => (active ? "active" : undefined);
   const links = [
+    { href: "/", label: "Inicio", active: pathname === "/" },
     {
       href: "/juegos",
       label: "Biblioteca",
