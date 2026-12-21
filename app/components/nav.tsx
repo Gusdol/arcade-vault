@@ -11,10 +11,11 @@ export function Nav() {
 
   const activeClass = (active: boolean) => (active ? "active" : undefined);
   const links = [
+    { href: "/", label: "Inicio", active: pathname === "/" },
     {
-      href: "/",
+      href: "/juegos",
       label: "Biblioteca",
-      active: pathname === "/" || pathname.startsWith("/juegos/"),
+      active: pathname === "/juegos" || pathname.startsWith("/juegos/"),
     },
     { href: "/salon", label: "Salón de la Fama", active: pathname === "/salon" },
   ];

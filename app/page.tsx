@@ -1,16 +1,27 @@
-import { Library } from "./components/library";
-import { CATS, GAMES } from "./data/games";
+import Link from "next/link";
+import { HomeActivity } from "./components/home-activity";
+import { HomeFeatures } from "./components/home-features";
+import { HomeGames } from "./components/home-games";
+import { HomeHero } from "./components/home-hero";
+import { HomePricing } from "./components/home-pricing";
+import { HomeStats } from "./components/home-stats";
 
 export default function Home() {
   return (
-    <div className="animate-fade-in">
-      <section className="av-hero">
-        <h1 className="title-chrome flicker font-bold">ARCADE VAULT</h1>
-        <div className="sub">
-          INSERTA UNA MONEDA PARA JUGAR <span className="blink">_</span>
-        </div>
+    <div className="home animate-fade-in">
+      <HomeHero />
+      <HomeFeatures />
+      <HomeGames />
+      <HomeStats />
+      <HomeActivity />
+      <HomePricing />
+      <section className="home-final">
+        <h2 className="final-title pixel font-bold">¿LISTO PARA JUGAR?</h2>
+        <Link className="btn xl pulse final-cta" href="/juegos">
+          INSERTAR MONEDA →
+        </Link>
+        <div className="final-tag">Gratis. Sin registro obligatorio. Empieza en segundos.</div>
       </section>
-      <Library games={GAMES} categories={CATS} />
     </div>
   );
 }

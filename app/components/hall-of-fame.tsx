@@ -76,7 +76,7 @@ export function HallOfFame({ games }: { games: Game[] }) {
       </div>
 
       <div className="mt-8 text-center">
-        <Link className="btn lg" href="/">
+        <Link className="btn lg" href="/juegos">
           VOLVER A LA BIBLIOTECA
         </Link>
       </div>
