@@ -18,6 +18,7 @@ export function Nav() {
       active: pathname === "/juegos" || pathname.startsWith("/juegos/"),
     },
     { href: "/salon", label: "Salón de la Fama", active: pathname === "/salon" },
+    { href: "/acerca-de", label: "Acerca de", active: pathname === "/acerca-de" },
   ];
 
   return (
