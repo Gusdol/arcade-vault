@@ -1,6 +1,6 @@
 # SPEC 03 — Acerca de y contacto
 
-> **Status:** approved
+> **Status:** implemented
 > **Depends on:** SPEC 01, SPEC 02
 > **Date:** 2026-12-22
 > **Objective:** Agregar en `/acerca-de` la página de `references/templates/home-about/about.jsx` con un formulario de contacto que envía un correo real al equipo mediante Resend.
