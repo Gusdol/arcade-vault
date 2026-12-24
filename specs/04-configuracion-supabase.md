@@ -1,6 +1,6 @@
 # SPEC 04 — Configuración de Supabase
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** SPEC 01, SPEC 03
 > **Date:** 2026-12-24
 > **Objective:** Conectar el proyecto Next.js con Supabase mediante un cliente de servidor y uno de navegador, con una ruta de desarrollo que comprueba la conexión.
@@ -127,20 +127,20 @@ Antes de escribir código, leer en `node_modules/next/dist/docs/app/`: `getting-
 
 ## Acceptance criteria
 
-- [ ] `npm run lint` y `npx tsc --noEmit` terminan sin errores.
-- [ ] `npm run build` termina sin errores sin ninguna variable de entorno de Supabase definida.
-- [ ] Sin las variables de Supabase, `/`, `/juegos`, `/login`, `/salon` y `/acerca-de` responden 200.
-- [ ] Con `npm run dev` y las variables correctas, `GET /api/supabase/health` devuelve 200 y `{"ok":true}`.
-- [ ] Con una clave no válida, la ruta devuelve 503 y `connection-failed`.
-- [ ] Con una URL inaccesible, la ruta devuelve 503 y `connection-failed` en menos de 10 segundos.
-- [ ] Si falta una variable, la ruta devuelve 500 y `missing-env`, y el servidor registra el nombre de esa variable.
-- [ ] Con `npm run build` y `npm run start`, la ruta devuelve 404.
-- [ ] El cliente de navegador recibe `PGRST205` al consultar `__health_check` desde un Client Component.
-- [ ] Al terminar, ningún componente contiene la llamada temporal del paso 4.
-- [ ] `.env.example` contiene las 2 variables nuevas sin valor y conserva las 3 de Resend.
-- [ ] `git status` no muestra `.env.local`.
-- [ ] Ningún archivo versionado contiene una clave de Supabase.
-- [ ] No existen `proxy.ts` ni la carpeta `supabase/`.
+- [x] `npm run lint` y `npx tsc --noEmit` terminan sin errores.
+- [x] `npm run build` termina sin errores sin ninguna variable de entorno de Supabase definida.
+- [x] Sin las variables de Supabase, `/`, `/juegos`, `/login`, `/salon` y `/acerca-de` responden 200.
+- [x] Con `npm run dev` y las variables correctas, `GET /api/supabase/health` devuelve 200 y `{"ok":true}`.
+- [x] Con una clave no válida, la ruta devuelve 503 y `connection-failed`.
+- [x] Con una URL inaccesible, la ruta devuelve 503 y `connection-failed` en menos de 10 segundos.
+- [x] Si falta una variable, la ruta devuelve 500 y `missing-env`, y el servidor registra el nombre de esa variable.
+- [x] Con `npm run build` y `npm run start`, la ruta devuelve 404.
+- [x] El cliente de navegador recibe `PGRST205` al consultar `__health_check` desde un Client Component.
+- [x] Al terminar, ningún componente contiene la llamada temporal del paso 4.
+- [x] `.env.example` contiene las 2 variables nuevas sin valor y conserva las 3 de Resend.
+- [x] `git status` no muestra `.env.local`.
+- [x] Ningún archivo versionado contiene una clave de Supabase.
+- [x] No existen `proxy.ts` ni la carpeta `supabase/`.
 
 ---
 
