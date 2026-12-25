@@ -2,11 +2,14 @@
 
 import Link from "next/link";
 import { useLayoutEffect, useState } from "react";
+import { GameCanvas } from "@/app/components/game-canvas";
 import type { Game } from "@/app/data/games";
+import { getMountGame } from "@/app/games/registry";
 
 const PLAYER_NAME = "INVITADO";
 
 export function GamePlayer({ game }: { game: Game }) {
+  const mount = getMountGame(game.id);
   const [paused, setPaused] = useState(false);
   const [over, setOver] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -66,13 +69,17 @@ export function GamePlayer({ game }: { game: Game }) {
 
       <div className="crt">
         <div className="crt-screen">
-          <div className="game-arena" aria-hidden="true">
-            <div className="grid-floor" />
-            <div className="enemy e1" />
-            <div className="enemy e2" />
-            <div className="enemy e3" />
-            <div className="player-ship" />
-          </div>
+          {mount ? (
+            <GameCanvas mount={mount} label={`Pantalla de juego de ${game.title}`} />
+          ) : (
+            <div className="game-arena" aria-hidden="true">
+              <div className="grid-floor" />
+              <div className="enemy e1" />
+              <div className="enemy e2" />
+              <div className="enemy e3" />
+              <div className="player-ship" />
+            </div>
+          )}
           {paused && (
             <div className="crt-content z-[5] bg-black/60">
               <div>
