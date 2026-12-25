@@ -22,7 +22,7 @@ export default async function GameDetailPage({ params }: PageProps<"/juegos/[id]
           <div className="detail-tags">
             <span className="tag">{game.cat}</span>
             <span className="tag">1 JUGADOR</span>
-            <span className="tag">TECLADO / TÁCTIL</span>
+            <span className="tag">{game.controls ?? "TECLADO / TÁCTIL"}</span>
             <span className="tag">RETRO 1985</span>
           </div>
           <h2 className="neon-cyan font-bold">{game.title}</h2>
