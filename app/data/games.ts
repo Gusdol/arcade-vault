@@ -24,12 +24,17 @@ export type Game = {
   controls?: string; // etiqueta de la ficha; si falta, "TECLADO / TÁCTIL"
 };
 
+// Temporal: forma de la tabla games. Sustituye a Game cuando las pantallas dejen de usar los datos locales.
+export type CatalogGame = Omit<Game, "best" | "plays" | "controls"> & { controls: string | null };
+
 export type ScoreRow = {
   rank: number;
   name: string;
   score: number;
   date: string;
 };
+
+export type GameStats = { best: number | null; plays: number };
 
 export const GAMES: Game[] = [
   {
