@@ -1271,9 +1271,10 @@
     .av-player { padding: 0 16px 32px; }
   }
 
-  /* ----- lectura de datos: carga y error ----- */
+  /* ----- lectura de datos: carga, vacío y error ----- */
   .signal-wait,
-  .signal-lost {
+  .signal-lost,
+  .scores-empty {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1288,6 +1289,24 @@
     font-size: 10px;
     letter-spacing: 0.14em;
     color: var(--ink-dim);
+  }
+  .score-wait {
+    /* ocupa el lugar de una cifra mientras llega */
+    display: inline-block;
+    width: 6ch;
+    max-width: 100%;
+    height: 1em;
+    vertical-align: middle;
+    background: var(--line);
+    animation: pxblink 1.2s steps(2, end) infinite;
+  }
+  .scores-empty-title {
+    font-family: var(--pixel);
+    font-size: 12px;
+    line-height: 1.6;
+    letter-spacing: 0.08em;
+    color: var(--yellow);
+    text-shadow: 0 0 8px rgba(245, 255, 0, 0.4);
   }
   .signal-bars {
     /* carta de ajuste con los colores del vault */

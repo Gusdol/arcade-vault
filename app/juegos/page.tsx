@@ -3,6 +3,7 @@ import { Library } from "@/app/components/library";
 import { SignalLost } from "@/app/components/signal-lost";
 import { CATS } from "@/app/data/games";
 import { getCatalog } from "@/app/lib/catalog";
+import { getAllGameStats } from "@/app/lib/scores";
 
 export default function LibraryPage() {
   return (
@@ -24,5 +25,6 @@ async function LibraryContent() {
   const games = await getCatalog();
   if (!games) return <SignalLost message="No se han podido cargar los juegos." />;
 
-  return <Library games={games} categories={CATS} />;
+  // Sin await: el catálogo no espera a las cifras.
+  return <Library games={games} categories={CATS} statsPromise={getAllGameStats()} />;
 }

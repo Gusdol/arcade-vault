@@ -2,9 +2,15 @@
 
 import { useState } from "react";
 import type { CategoryFilter, Game } from "@/app/data/games";
-import { GameCard } from "./game-card";
+import { GameCard, type StatsPromise } from "./game-card";
 
-export function Library({ games, categories }: { games: Game[]; categories: CategoryFilter[] }) {
+type LibraryProps = {
+  games: Game[];
+  categories: CategoryFilter[];
+  statsPromise: StatsPromise;
+};
+
+export function Library({ games, categories, statsPromise }: LibraryProps) {
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState<CategoryFilter>("TODOS");
 
@@ -44,7 +50,7 @@ export function Library({ games, categories }: { games: Game[]; categories: Cate
 
       <div className="av-grid">
         {filtered.map((g) => (
-          <GameCard key={g.id} game={g} />
+          <GameCard key={g.id} game={g} statsPromise={statsPromise} />
         ))}
         {filtered.length === 0 && (
           <div className="col-span-full p-20 text-center text-ink-faint">

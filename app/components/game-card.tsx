@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import type { MouseEvent } from "react";
-import { getGame, type Game } from "@/app/data/games";
+import { Suspense, use, type MouseEvent } from "react";
+import type { Game, GameStats } from "@/app/data/games";
 
 function onMove(e: MouseEvent<HTMLAnchorElement>) {
   const el = e.currentTarget;
@@ -16,7 +16,15 @@ function onLeave(e: MouseEvent<HTMLAnchorElement>) {
   e.currentTarget.style.transform = "";
 }
 
-export function GameCard({ game }: { game: Game }) {
+// Una sola lectura para todas las tarjetas, que aparecen antes de que termine. null: fallo de lectura.
+export type StatsPromise = Promise<Record<string, GameStats> | null>;
+
+function BestScore({ gameId, statsPromise }: { gameId: string; statsPromise: StatsPromise }) {
+  const stats = use(statsPromise);
+  return stats?.[gameId]?.best?.toLocaleString("es-ES") ?? "—";
+}
+
+export function GameCard({ game, statsPromise }: { game: Game; statsPromise: StatsPromise }) {
   const variant = game.color === "magenta" || game.color === "yellow" ? ` ${game.color}` : "";
 
   return (
@@ -31,7 +39,11 @@ export function GameCard({ game }: { game: Game }) {
         <div className="row">
           <div className="score-badge">
             <span>MEJOR PUNTUACIÓN</span>
-            <b>{getGame(game.id)?.best.toLocaleString("es-ES") ?? "—"}</b>
+            <b>
+              <Suspense fallback={<span className="score-wait" />}>
+                <BestScore gameId={game.id} statsPromise={statsPromise} />
+              </Suspense>
+            </b>
           </div>
           {/* the whole card is the link, so JUGAR is styled as a button without being one */}
           <span className={`btn${variant}`}>JUGAR</span>
