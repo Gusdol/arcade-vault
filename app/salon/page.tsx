@@ -3,6 +3,9 @@ import { Suspense } from "react";
 import { HallOfFame } from "@/app/components/hall-of-fame";
 import { SignalLost } from "@/app/components/signal-lost";
 import { getCatalog } from "@/app/lib/catalog";
+import { getAllLeaderboards } from "@/app/lib/scores";
+
+const HALL_SIZE = 12;
 
 export default function HallOfFamePage() {
   return (
@@ -29,5 +32,12 @@ async function HallContent() {
   const games = await getCatalog();
   if (!games) return <SignalLost message="No se han podido cargar los juegos." />;
 
-  return <HallOfFame games={games} />;
+  // Sin await: las pestañas no esperan a los rankings.
+  return (
+    <HallOfFame
+      games={games}
+      leaderboardsPromise={getAllLeaderboards(HALL_SIZE)}
+      size={HALL_SIZE}
+    />
+  );
 }
