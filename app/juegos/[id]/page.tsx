@@ -1,16 +1,36 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Leaderboard } from "@/app/components/leaderboard";
-import { GAMES, getGame, seededScores, seedFromId } from "@/app/data/games";
+import { SignalLost } from "@/app/components/signal-lost";
+import { getGame, seededScores, seedFromId } from "@/app/data/games";
+import { getCatalog, getCatalogParams, PLACEHOLDER_ID } from "@/app/lib/catalog";
+
+type Props = PageProps<"/juegos/[id]">;
 
 export function generateStaticParams() {
-  return GAMES.map(({ id }) => ({ id }));
+  return getCatalogParams();
 }
 
-export default async function GameDetailPage({ params }: PageProps<"/juegos/[id]">) {
+export default function GameDetailPage({ params }: Props) {
+  return (
+    <Suspense fallback={<div className="signal-wait">CARGANDO JUEGO…</div>}>
+      <DetailContent params={params} />
+    </Suspense>
+  );
+}
+
+async function DetailContent({ params }: Pick<Props, "params">) {
   const { id } = await params;
-  const game = getGame(id);
+  if (id === PLACEHOLDER_ID) notFound();
+
+  const games = await getCatalog();
+  if (!games) return <SignalLost message="No se ha podido cargar el juego." />;
+
+  const game = games.find((g) => g.id === id);
   if (!game) notFound();
+
+  const localGame = getGame(id);
 
   return (
     <div className="av-detail animate-fade-in">
@@ -30,12 +50,12 @@ export default async function GameDetailPage({ params }: PageProps<"/juegos/[id]
           <div className="stat-strip">
             <div>
               <div className="stat-label">Partidas</div>
-              <div className="stat-value">{game.plays}</div>
+              <div className="stat-value">{localGame?.plays ?? "—"}</div>
             </div>
             <div>
               <div className="stat-label">Mejor global</div>
               <div className="stat-value text-magenta [text-shadow:0_0_6px_rgba(255,0,110,0.5)]">
-                {game.best.toLocaleString("es-ES")}
+                {localGame?.best.toLocaleString("es-ES") ?? "—"}
               </div>
             </div>
             <div>

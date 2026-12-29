@@ -19,13 +19,11 @@ export type Game = {
   cat: Category;
   cover: CoverClass;
   color: "cyan" | "magenta" | "yellow" | "green";
-  best: number;
-  plays: string;
-  controls?: string; // etiqueta de la ficha; si falta, "TECLADO / TÁCTIL"
+  controls: string | null; // etiqueta de la ficha; si es null, "TECLADO / TÁCTIL"
 };
 
-// Temporal: forma de la tabla games. Sustituye a Game cuando las pantallas dejen de usar los datos locales.
-export type CatalogGame = Omit<Game, "best" | "plays" | "controls"> & { controls: string | null };
+// Temporal: las pantallas solo toman de aquí las cifras simuladas, best y plays.
+type LocalGame = Omit<Game, "controls"> & { controls?: string; best: number; plays: string };
 
 export type ScoreRow = {
   rank: number;
@@ -36,7 +34,7 @@ export type ScoreRow = {
 
 export type GameStats = { best: number | null; plays: number };
 
-export const GAMES: Game[] = [
+export const GAMES: LocalGame[] = [
   {
     id: "bloque-buster",
     title: "BLOQUE BUSTER",
@@ -164,6 +162,6 @@ export function seedFromId(id: string, scope: "detalle" | "salon"): number {
   return hash;
 }
 
-export function getGame(id: string): Game | undefined {
+export function getGame(id: string): LocalGame | undefined {
   return GAMES.find((game) => game.id === id);
 }

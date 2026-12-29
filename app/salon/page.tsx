@@ -1,6 +1,33 @@
+import Link from "next/link";
+import { Suspense } from "react";
 import { HallOfFame } from "@/app/components/hall-of-fame";
-import { GAMES } from "@/app/data/games";
+import { SignalLost } from "@/app/components/signal-lost";
+import { getCatalog } from "@/app/lib/catalog";
 
 export default function HallOfFamePage() {
-  return <HallOfFame games={GAMES} />;
+  return (
+    <div className="av-hall animate-fade-in">
+      <div className="hall-head">
+        <h1 className="title-sunset font-bold">SALÓN DE LA FAMA</h1>
+        <p className="pixel text-[10px]">LOS NOMBRES QUE NUNCA SE BORRAN DE LA PANTALLA</p>
+      </div>
+
+      <Suspense fallback={<div className="signal-wait">CARGANDO RANKINGS…</div>}>
+        <HallContent />
+      </Suspense>
+
+      <div className="mt-8 text-center">
+        <Link className="btn lg" href="/juegos">
+          VOLVER A LA BIBLIOTECA
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+async function HallContent() {
+  const games = await getCatalog();
+  if (!games) return <SignalLost message="No se han podido cargar los juegos." />;
+
+  return <HallOfFame games={games} />;
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { seededScores, seedFromId, type Game } from "@/app/data/games";
 
@@ -12,12 +11,7 @@ export function HallOfFame({ games }: { games: Game[] }) {
   const [first, second, third] = rows;
 
   return (
-    <div className="av-hall animate-fade-in">
-      <div className="hall-head">
-        <h1 className="title-sunset font-bold">SALÓN DE LA FAMA</h1>
-        <p className="pixel text-[10px]">LOS NOMBRES QUE NUNCA SE BORRAN DE LA PANTALLA</p>
-      </div>
-
+    <>
       <div className="hall-tabs">
         {games.map((g) => (
           <button
@@ -74,12 +68,6 @@ export function HallOfFame({ games }: { games: Game[] }) {
           </div>
         ))}
       </div>
-
-      <div className="mt-8 text-center">
-        <Link className="btn lg" href="/juegos">
-          VOLVER A LA BIBLIOTECA
-        </Link>
-      </div>
-    </div>
+    </>
   );
 }

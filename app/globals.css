@@ -1271,6 +1271,47 @@
     .av-player { padding: 0 16px 32px; }
   }
 
+  /* ----- lectura de datos: carga y error ----- */
+  .signal-wait,
+  .signal-lost {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 280px;
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .signal-wait {
+    font-family: var(--pixel);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--ink-dim);
+  }
+  .signal-bars {
+    /* carta de ajuste con los colores del vault */
+    width: 168px;
+    height: 28px;
+    background: linear-gradient(
+      90deg,
+      var(--ink) 0 14.28%,
+      var(--yellow) 0 28.57%,
+      var(--cyan) 0 42.85%,
+      var(--green) 0 57.14%,
+      var(--magenta) 0 71.42%,
+      var(--bronze) 0 85.71%,
+      var(--ink-faint) 0
+    );
+  }
+  .signal-title {
+    font-family: var(--pixel);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    color: var(--magenta);
+    text-shadow: 0 0 8px rgba(255, 0, 110, 0.5);
+  }
+
   /* ----- home: hero ----- */
   .home { position: relative; }
 

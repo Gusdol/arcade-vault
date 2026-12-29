@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { MouseEvent } from "react";
-import type { Game } from "@/app/data/games";
+import { getGame, type Game } from "@/app/data/games";
 
 function onMove(e: MouseEvent<HTMLAnchorElement>) {
   const el = e.currentTarget;
@@ -31,7 +31,7 @@ export function GameCard({ game }: { game: Game }) {
         <div className="row">
           <div className="score-badge">
             <span>MEJOR PUNTUACIÓN</span>
-            <b>{game.best.toLocaleString("es-ES")}</b>
+            <b>{getGame(game.id)?.best.toLocaleString("es-ES") ?? "—"}</b>
           </div>
           {/* the whole card is the link, so JUGAR is styled as a button without being one */}
           <span className={`btn${variant}`}>JUGAR</span>
