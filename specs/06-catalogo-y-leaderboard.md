@@ -1,6 +1,6 @@
 # SPEC 06 — Catálogo y leaderboard en Supabase
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** SPEC 01, SPEC 02, SPEC 04, SPEC 05
 > **Date:** 2026-12-29
 > **Objective:** Guardar en Supabase el catálogo de juegos y la estructura de puntuaciones, y mostrar rankings reales de solo lectura en la ficha, la biblioteca y el salón.
