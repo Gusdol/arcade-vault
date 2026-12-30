@@ -1,5 +1,9 @@
+import { Suspense } from "react";
 import { Library } from "@/app/components/library";
-import { CATS, GAMES } from "@/app/data/games";
+import { SignalLost } from "@/app/components/signal-lost";
+import { CATS } from "@/app/data/games";
+import { getCatalog } from "@/app/lib/catalog";
+import { getAllGameStats } from "@/app/lib/scores";
 
 export default function LibraryPage() {
   return (
@@ -10,7 +14,17 @@ export default function LibraryPage() {
           INSERTA UNA MONEDA PARA JUGAR <span className="blink">_</span>
         </div>
       </section>
-      <Library games={GAMES} categories={CATS} />
+      <Suspense fallback={<div className="signal-wait">CARGANDO JUEGOS…</div>}>
+        <LibraryContent />
+      </Suspense>
     </div>
   );
+}
+
+async function LibraryContent() {
+  const games = await getCatalog();
+  if (!games) return <SignalLost message="No se han podido cargar los juegos." />;
+
+  // Sin await: el catálogo no espera a las cifras.
+  return <Library games={games} categories={CATS} statsPromise={getAllGameStats()} />;
 }

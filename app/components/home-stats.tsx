@@ -1,7 +1,16 @@
-import { GAMES } from "@/app/data/games";
+import { Suspense, type ReactNode } from "react";
+import { getCatalog } from "@/app/lib/catalog";
 
-const STATS = [
-  { value: String(GAMES.length), unit: "JUEGOS", note: "Y CONTANDO" },
+const STATS: { value: ReactNode; unit: string; note: string }[] = [
+  {
+    value: (
+      <Suspense fallback={"\u00a0"}>
+        <GameCount />
+      </Suspense>
+    ),
+    unit: "JUEGOS",
+    note: "Y CONTANDO",
+  },
   { value: "MILES", unit: "DE PARTIDAS", note: "JUGADAS CADA DÍA" },
   { value: "GLOBAL", unit: "RANKING", note: "COMPITE CON EL MUNDO" },
 ];
@@ -20,4 +29,9 @@ export function HomeStats() {
       </div>
     </section>
   );
+}
+
+async function GameCount() {
+  const games = await getCatalog();
+  return games ? games.length : "—";
 }
